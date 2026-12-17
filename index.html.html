@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b58">
+<title>校園智慧報修</title>
+<style>
+:root{--navy:#173b58;--blue:#2877b8;--bg:#f3f6fa;--ink:#1d2935;--muted:#718096;--line:#e4eaf0;--white:#fff;--orange:#d58a2b;--green:#26865f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif;color:var(--ink)}
+header{background:var(--navy);color:white;padding:18px 18px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:720px;margin:auto}.brand{font-size:13px;opacity:.82;letter-spacing:.08em}.headtitle{font-size:24px;font-weight:800;margin:14px 0 5px}.sub{font-size:13px;color:#d6e4ef}
+main{max-width:720px;margin:0 auto;padding:16px 14px 90px}.tabs{display:flex;gap:8px;background:white;padding:5px;border-radius:14px;box-shadow:0 2px 10px #102d4510;margin-top:-8px;position:relative}
+.tab{flex:1;border:0;background:transparent;padding:11px;border-radius:10px;font-weight:700;color:var(--muted);font-size:14px}.tab.active{background:#eaf3fb;color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-top:14px;box-shadow:0 3px 12px #102d4508}
+.card h2{font-size:17px;margin:0 0 5px}.hint{font-size:12px;color:var(--muted);margin:0 0 15px}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+input,select,textarea{width:100%;border:1px solid #dce4ec;border-radius:11px;padding:12px 13px;font:inherit;font-size:14px;background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2877b81c}textarea{min-height:105px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:12px;padding:14px 16px;font-weight:800;font-size:15px;cursor:pointer}.primary{background:var(--blue);color:white;width:100%;margin-top:7px}.secondary{background:#edf3f8;color:var(--navy)}.tiny{font-size:12px;color:var(--muted)}
+#photoPreview{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}#photoPreview img{width:76px;height:76px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:13px}.stat strong{display:block;font-size:25px}.stat span{font-size:11px;color:var(--muted)}
+.report{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:10px;background:#fff}.reporttop{display:flex;justify-content:space-between;gap:8px;align-items:center}.report h3{font-size:14px;margin:8px 0 4px}.report p{font-size:13px;color:#536273;margin:4px 0;line-height:1.5}.tag{font-size:11px;border-radius:30px;padding:5px 9px;background:#fff3df;color:#9a6217;white-space:nowrap}.tag.done{background:#e5f5ed;color:#23734f}.tag.progress{background:#e7f1fc;color:#28699f}
+.status{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:white;font-size:12px}
+.empty{text-align:center;padding:30px 12px;color:var(--muted);font-size:13px}.footer{text-align:center;color:#9aa6b2;font-size:11px;padding:20px}
+@media(min-width:600px){main{padding-left:22px;padding-right:22px}.headtitle{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">CAMPUS · MAINTENANCE</div><div class="headtitle">校園智慧報修</div><div class="sub">讓每個校園問題，都能被看見與追蹤。</div></div><div style="font-size:30px">🏫</div></div></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="student">我要報修</button>
+<button class="tab" data-tab="admin">管理後台</button>
+</div>
+<section id="student" class="panel active">
+<div class="card">
+<h2>新增報修案件</h2><p class="hint">請提供發生位置與問題描述，協助校方快速處理。</p>
+<form id="reportForm">
+<div class="field"><label for="occurred">發生時間</label><input id="occurred" type="datetime-local" required></div>
+<div class="field"><label for="building">校園區域／大樓</label><select id="building" required><option value="">請選擇大樓</option>
+<option>A 行政大樓</option><option>B 管理大樓</option><option>H 工學大樓</option><option>J 外語大樓</option><option>G 設計大樓</option><option>M 觀光餐旅大樓</option><option>P 產學大樓</option><option>N 生技大樓</option><option>L 圖書館</option><option>K 體育館</option></select></div>
+<div class="grid">
+<div class="field"><label for="floor">樓層</label><select id="floor" required><option value="">選擇樓層</option><option>B2</option><option>B1</option><option>1F</option><option>2F</option><option>3F</option><option>4F</option><option>5F</option><option>6F</option><option>7F</option><option>8F</option><option>9F</option><option>10F</option><option>其他／不確定</option></select></div>
+<div class="field"><label for="category">問題類型</label><select id="category" required><option value="">選擇類型</option><option>照明設備</option><option>漏水／水電</option><option>門窗／建築</option><option>空調／通風</option><option>桌椅／家具</option><option>資訊／電器設備</option><option>環境清潔</option><option>其他問題</option></select></div>
+</div>
+<div class="field"><label for="spot">詳細位置</label><input id="spot" placeholder="例如：靠近東側樓梯、301教室門口" required></div>
+<div class="field"><label for="description">問題描述</label><textarea id="description" placeholder="請描述看到的狀況，例如：三樓走廊燈管持續閃爍。" required></textarea></div>
+<div class="field"><label for="photos">現場照片（選填）</label><input id="photos" type="file" accept="image/*" multiple><div id="photoPreview"></div><div class="tiny">此展示版會在目前瀏覽器保存文字資料；照片僅供當次預覽，不會上傳雲端。</div></div>
+<button class="btn primary" type="submit">送出報修　→</button>
+</form>
+</div>
+</section>
+<section id="admin" class="panel">
+<div class="stats">
+<div class="stat"><strong id="totalCount">0</strong><span>累計回報</span></div>
+<div class="stat"><strong id="pendingCount">0</strong><span>待處理</span></div>
+<div class="stat"><strong id="doneCount">0</strong><span>已完成</span></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h2>報修案件總覽</h2><p class="hint" style="margin:4px 0 0">目前裝置儲存的所有測試案件</p></div><button class="btn secondary" id="exportBtn" style="font-size:12px;padding:9px 11px">匯出 CSV</button></div>
+<div class="field"><label for="filter">篩選案件</label><select id="filter"><option value="全部">全部狀態</option><option>待處理</option><option>處理中</option><option>已完成</option></select></div>
+<div id="reportList"></div>
+</div>
+<div class="card"><h2>每日彙整摘要</h2><p class="hint">第一版先依「大樓＋樓層＋問題類型」統計數量，不自動合併案件。</p><div id="summary"></div></div>
+</section>
+<div class="footer">校園智慧報修系統 · 第一版互動原型</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());$('occurred').value=now.toISOString().slice(0,16);
+let reports=JSON.parse(localStorage.getItem('campusReportsV1')||'[]');
+let photoUrls=[];
+$('photos').addEventListener('change',e=>{photoUrls=[];$('photoPreview').innerHTML='';[...e.target.files].slice(0,4).forEach(file=>{const url=URL.createObjectURL(file);photoUrls.push(url);const img=document.createElement('img');img.src=url;$('photoPreview').appendChild(img)})});
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.tab));if(btn.dataset.tab==='admin')render()}));
+$('reportForm').addEventListener('submit',e=>{e.preventDefault();const item={id:Date.now(),occurred:$('occurred').value,building:$('building').value,floor:$('floor').value,category:$('category').value,spot:$('spot').value.trim(),description:$('description').value.trim(),status:'待處理',created:new Date().toISOString()};reports.unshift(item);save();alert('報修已送出！案件已儲存在此裝置。');$('reportForm').reset();$('occurred').value=now.toISOString().slice(0,16);$('photoPreview').innerHTML='';photoUrls=[];});
+function save(){localStorage.setItem('campusReportsV1',JSON.stringify(reports));render()}
+function render(){
+$('totalCount').textContent=reports.length;$('pendingCount').textContent=reports.filter(x=>x.status==='待處理').length;$('doneCount').textContent=reports.filter(x=>x.status==='已完成').length;
+const filter=$('filter').value;const shown=reports.filter(x=>filter==='全部'||x.status===filter);
+$('reportList').innerHTML=shown.length?'':'<div class="empty">目前沒有符合條件的報修案件。</div>';
+shown.forEach(x=>{const el=document.createElement('div');el.className='report';const tag=x.status==='已完成'?'tag done':x.status==='處理中'?'tag progress':'tag';el.innerHTML=`<div class="reporttop"><span class="${tag}">${x.status}</span><span class="tiny">${new Date(x.created).toLocaleString('zh-TW')}</span></div><h3>${esc(x.building)}・${esc(x.floor)}｜${esc(x.category)}</h3><p><b>詳細位置：</b>${esc(x.spot)}</p><p>${esc(x.description)}</p><div style="display:flex;justify-content:flex-end;margin-top:10px"><select class="status" aria-label="更新案件狀態"><option ${x.status==='待處理'?'selected':''}>待處理</option><option ${x.status==='處理中'?'selected':''}>處理中</option><option ${x.status==='已完成'?'selected':''}>已完成</option></select></div>`;el.querySelector('select').addEventListener('change',ev=>{x.status=ev.target.value;save()});$('reportList').appendChild(el)});
+const groups={};reports.forEach(x=>{const key=[x.building,x.floor,x.category].join('|');groups[key]=(groups[key]||0)+1});
+const entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);$('summary').innerHTML=entries.length?'':'<div class="empty">尚無資料，送出第一筆報修後就會出現統計。</div>';
+entries.forEach(([key,count])=>{const [b,f,c]=key.split('|');const row=document.createElement('div');row.className='report';row.innerHTML=`<div class="reporttop"><b>${esc(b)}・${esc(f)}</b><span class="tag">${count} 筆</span></div><p>${esc(c)}</p>`;$('summary').appendChild(row)});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('filter').addEventListener('change',render);
+$('exportBtn').addEventListener('click',()=>{const rows=[['發生時間','大樓','樓層','問題類型','詳細位置','問題描述','狀態'],...reports.map(x=>[x.occurred,x.building,x.floor,x.category,x.spot,x.description,x.status])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='校園報修紀錄.csv';a.click();URL.revokeObjectURL(a.href)});
+render();
+</script>
+</body></html>
