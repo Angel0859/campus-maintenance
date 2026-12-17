@@ -77,10 +77,10 @@ function save(){localStorage.setItem('campusReportsV1',JSON.stringify(reports));
 function render(){
 $('totalCount').textContent=reports.length;$('pendingCount').textContent=reports.filter(x=>x.status==='待處理').length;$('doneCount').textContent=reports.filter(x=>x.status==='已完成').length;
 const filter=$('filter').value;const shown=reports.filter(x=>filter==='全部'||x.status===filter);
-$('reportList').innerHTML=shown.length?'':'<div class="empty">目前沒有符合條件的報修案件。</div>';
+$('reportList').innerHTML=shown.length?'':'<div class="empty">目前沒有符合條件的報修案件</div>';
 shown.forEach(x=>{const el=document.createElement('div');el.className='report';const tag=x.status==='已完成'?'tag done':x.status==='處理中'?'tag progress':'tag';el.innerHTML=`<div class="reporttop"><span class="${tag}">${x.status}</span><span class="tiny">${new Date(x.created).toLocaleString('zh-TW')}</span></div><h3>${esc(x.building)}・${esc(x.floor)}｜${esc(x.category)}</h3><p><b>詳細位置：</b>${esc(x.spot)}</p><p>${esc(x.description)}</p><div style="display:flex;justify-content:flex-end;margin-top:10px"><select class="status" aria-label="更新案件狀態"><option ${x.status==='待處理'?'selected':''}>待處理</option><option ${x.status==='處理中'?'selected':''}>處理中</option><option ${x.status==='已完成'?'selected':''}>已完成</option></select></div>`;el.querySelector('select').addEventListener('change',ev=>{x.status=ev.target.value;save()});$('reportList').appendChild(el)});
 const groups={};reports.forEach(x=>{const key=[x.building,x.floor,x.category].join('|');groups[key]=(groups[key]||0)+1});
-const entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);$('summary').innerHTML=entries.length?'':'<div class="empty">尚無資料，送出第一筆報修後就會出現統計。</div>';
+const entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);$('summary').innerHTML=entries.length?'':'<div class="empty">尚無資料</div>';
 entries.forEach(([key,count])=>{const [b,f,c]=key.split('|');const row=document.createElement('div');row.className='report';row.innerHTML=`<div class="reporttop"><b>${esc(b)}・${esc(f)}</b><span class="tag">${count} 筆</span></div><p>${esc(c)}</p>`;$('summary').appendChild(row)});
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
