@@ -30,7 +30,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 <main>
 <div class="tabs">
 <button class="tab active" data-tab="student">我要報修</button>
-<button class="tab" data-tab="admin">管理後台</button>
+<button class="tab" data-tab="admin">實時追蹤</button>
 </div>
 <section id="student" class="panel active">
 <div class="card">
@@ -40,12 +40,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 <div class="field"><label for="building">校園區域／大樓</label><select id="building" required><option value="">請選擇大樓</option>
 <option>A 行政大樓</option><option>B 管理大樓</option><option>H 工學大樓</option><option>J 外語大樓</option><option>G 設計大樓</option><option>M 觀光餐旅大樓</option><option>P 產學大樓</option><option>N 生技大樓</option><option>L 圖書館</option><option>K 體育館</option></select></div>
 <div class="grid">
-<div class="field"><label for="floor">樓層</label><select id="floor" required><option value="">選擇樓層</option><option>B2</option><option>B1</option><option>1F</option><option>2F</option><option>3F</option><option>4F</option><option>5F</option><option>6F</option><option>7F</option><option>8F</option><option>9F</option><option>10F</option><option>其他／不確定</option></select></div>
-<div class="field"><label for="category">問題類型</label><select id="category" required><option value="">選擇類型</option><option>照明設備</option><option>漏水／水電</option><option>門窗／建築</option><option>空調／通風</option><option>桌椅／家具</option><option>資訊／電器設備</option><option>環境清潔</option><option>其他問題</option></select></div>
+<div class="field"><label for="floor">樓層</label><select id="floor" required><option value="">選擇樓層</option><option>B1</option><option>1F</option><option>2F</option><option>3F</option><option>4F</option><option>5F</option><option>6F</option><option>7F</option><option>8F</option><option>其他／樓梯間</option></select></div>
+<div class="field"><label for="category">問題類型</label><select id="category" required><option value="">選擇類型</option><option>照明設備</option><option>漏水／水電(水壓異常/馬桶堵塞)</option><option>門窗／五金</option><option>空調</option><option>桌椅／設施</option><option>資訊／電器設備</option><option>環境清潔</option><option>其他問題(例:沒有衛生紙)</option></select></div>
 </div>
 <div class="field"><label for="spot">詳細位置</label><input id="spot" placeholder="例如：靠近東側樓梯、301教室門口" required></div>
 <div class="field"><label for="description">問題描述</label><textarea id="description" placeholder="請描述看到的狀況，例如：三樓走廊燈管持續閃爍。" required></textarea></div>
-<div class="field"><label for="photos">現場照片（選填）</label><input id="photos" type="file" accept="image/*" multiple><div id="photoPreview"></div><div class="tiny">此展示版會在目前瀏覽器保存文字資料；照片僅供當次預覽，不會上傳雲端。</div></div>
+<div class="field"><label for="photos">現場照片（選填）</label><input id="photos" type="file" accept="image/*" multiple><div id="photoPreview"></div>
 <button class="btn primary" type="submit">送出報修　→</button>
 </form>
 </div>
