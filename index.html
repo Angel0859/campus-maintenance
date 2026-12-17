@@ -57,13 +57,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 
 <div class="stat"><strong id="doneCount">0</strong><span>已完成</span></div>
 </div>
 <div class="card">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h2>報修案件總覽</h2><p class="hint" style="margin:4px 0 0">目前裝置儲存的所有測試案件</p></div><button class="btn secondary" id="exportBtn" style="font-size:12px;padding:9px 11px">匯出 CSV</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><h2>報修案件總覽</h2></div><button class="btn secondary" id="exportBtn" style="font-size:12px;padding:9px 11px">匯出 CSV</button></div>
 <div class="field"><label for="filter">篩選案件</label><select id="filter"><option value="全部">全部狀態</option><option>待處理</option><option>處理中</option><option>已完成</option></select></div>
 <div id="reportList"></div>
 </div>
-<div class="card"><h2>每日彙整摘要</h2><p class="hint">第一版先依「大樓＋樓層＋問題類型」統計數量，不自動合併案件。</p><div id="summary"></div></div>
+<div class="card"><h2>每日彙整摘要</h2><div id="summary"></div></div>
 </section>
-<div class="footer">校園智慧報修系統 · 第一版互動原型</div>
+<div class="footer">校園智慧報修系統</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
